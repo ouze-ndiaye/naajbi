@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naaj B Beauty — Boutique Bio & Bien-être Naturel</title>
+  <meta name="description" content="Naaj B Beauty — produits bio 100% naturels pour régime, ventre plat, thés détox. Livraison rapide au Sénégal." />
+  <meta property="og:title" content="Naaj B Beauty" />
+  <meta property="og:description" content="Produits bio pour régime, ventre plat, thés détox. Naturel & efficace." />
+  <meta property="og:image" content="MEDIAS/logo.jpeg" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── PHOTOS PRODUITS PORTRAIT 3:4 ── */
+    .product-img {
+      aspect-ratio: 3 / 4;
+      max-height: 220px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient-soft);
+      position: relative;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+    .product-emoji {
+      font-size: 3.5rem;
+      position: absolute;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    /* ── BARRE DE STOCK ── */
+    .stock-progress-wrap { margin: 10px 0 14px; }
+    .stock-progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.7rem; color: #9a7a72; margin-bottom: 5px;
+    }
+    .stock-progress-label span:last-child { font-weight: 600; }
+    .stock-bar { height: 5px; background: rgba(44,24,16,0.08); border-radius: 3px; overflow: hidden; }
+    .stock-bar-fill { height: 100%; border-radius: 3px; transition: width 1.4s ease; }
+    .stock-low  { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+    .stock-ok   { background: linear-gradient(90deg, #27ae60, #1e8449); }
+
+    /* ── SOCIAL PROOF NOTIFICATION ── */
+    #social-proof {
+      position: fixed; bottom: 96px; left: 20px; z-index: 400;
+      background: var(--white);
+      border: 1px solid rgba(255,78,170,0.15);
+      border-radius: 16px; padding: 13px 18px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 10px 36px rgba(44,24,16,0.13);
+      max-width: 290px;
+      transform: translateX(-120%);
+      transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+      pointer-events: none;
+    }
+    #social-proof.show { transform: translateX(0); }
+    .sp-avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 0.82rem;
+    }
+    .sp-text { font-size: 0.78rem; color: var(--dark); line-height: 1.5; }
+    .sp-text strong { color: var(--rose); }
+    .sp-time { font-size: 0.67rem; color: #b09090; margin-top: 2px; display: block; }
+
+    /* ── WHATSAPP FLOTTANT ── */
+    #wa-float {
+      position: fixed; bottom: 28px; right: 76px; z-index: 150;
+      background: #25D366; color: white;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 6px 22px rgba(37,211,102,0.45);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+    }
+    #wa-float:hover { transform: scale(1.12) translateY(-3px); box-shadow: 0 12px 32px rgba(37,211,102,0.55); }
+    .wa-pulse {
+      position: absolute; top: -2px; right: -2px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #ff4e4e; border: 2px solid var(--cream);
+      animation: wa-blink 1.8s ease-in-out infinite;
+    }
+    @keyframes wa-blink { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.3);opacity:0.65} }
+
+    /* ── SLIDER TÉMOIGNAGES ── */
+    .testi-slider-wrap { overflow: hidden; }
+    .testi-slider {
+      display: flex; gap: 22px;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .testi-slider .testi-card { min-width: calc(33.33% - 15px); flex-shrink: 0; }
+    .testi-controls { display: flex; justify-content: center; gap: 10px; margin-top: 28px; align-items: center; }
+    .testi-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,78,170,0.2); border: none; cursor: pointer;
+      transition: all 0.3s; padding: 0;
+    }
+    .testi-dot.active { width: 24px; border-radius: 4px; background: var(--gradient); }
+    .testi-arrow {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1.5px solid rgba(255,78,170,0.25);
+      background: var(--white); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--rose); transition: all 0.25s;
+    }
+    .testi-arrow:hover { background: var(--gradient); color: white; border-color: transparent; }
+
+    /* ── AVANT/APRÈS AVEC VRAIES PHOTOS ── */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .ba-card2 {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .ba-card2:hover { transform: translateY(-6px); }
+    .ba-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .ba-photo-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--gradient-soft);
+    }
+    .ba-photo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .ba-card2:hover .ba-photo-wrap img { transform: scale(1.04); }
+    .ba-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      width: 100%; height: 100%;
+      gap: 8px;
+      font-size: 1.6rem; color: rgba(44,24,16,0.25);
+    }
+    .ba-placeholder span { font-size: 0.68rem; letter-spacing: 0.05em; }
+    .ba-placeholder.after { background: rgba(39,174,96,0.06); }
+    .ba-photo-wrap:first-child { border-right: 2px solid var(--cream); }
+    .ba-tag {
+      position: absolute; bottom: 10px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 3px 11px; border-radius: 50px;
+      white-space: nowrap;
+    }
+    .ba-tag.avant { background: rgba(192,57,43,0.12); color: #c0392b; }
+    .ba-tag.apres { background: rgba(39,174,96,0.12); color: #1a7a40; }
+    .ba2-info { padding: 16px 20px 20px; }
+    .ba2-name  { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--dark); margin-bottom: 3px; }
+    .ba2-result { font-size: 0.82rem; color: #1a7a40; font-weight: 600; margin-bottom: 3px; }
+    .ba2-duration { font-size: 0.74rem; color: #9a7a72; }
+
+    @media (max-width: 768px) {
+      .testi-slider .testi-card { min-width: 88%; }
+    }
+    @media (max-width: 480px) {
+      .testi-slider .testi-card { min-width: 92%; }
+      #social-proof { max-width: 240px; }
+      .ba-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SOCIAL PROOF -->
+<div id="social-proof">
+  <div class="sp-avatar" id="sp-avatar">AM</div>
+  <div class="sp-text">
+    <strong id="sp-name">Aminata</strong> de <span id="sp-city">Dakar</span> vient de commander <strong id="sp-product">le Thé Détox 🍵</strong>
+    <span class="sp-time" id="sp-time">il y a 2 min</span>
+  </div>
+</div>
+
+<!-- LOADER -->
+<div id="page-loader"><div class="loader-logo">NAAJ B 🌹</div><div class="loader-bar"></div></div>
+
+<!-- POPUP PROMO -->
+<div id="popup-overlay"></div>
+<div id="promo-popup">
+  <div class="popup-header">
+    <button id="popup-close">✕</button>
+    <span class="popup-emoji">🌸</span>
+    <div class="popup-title">Bienvenue chez Naaj B !</div>
+    <div class="popup-subtitle">Profitez de -10% sur votre 1ère commande</div>
+  </div>
+  <div class="popup-body">
+    <p>Utilisez ce code exclusif lors de votre commande WhatsApp et commencez votre transformation naturelle dès aujourd'hui !</p>
+    <div class="promo-code-box">
+      <span class="promo-code-text">NAAJ10</span>
+      <button class="btn-copy" onclick="copyPromoCode()">Copier 📋</button>
+    </div>
+    <button class="btn-primary" style="width:100%;justify-content:center;" onclick="copyPromoCode()">J'en profite ! 🎉</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="MEDIAS/logo.jpeg" alt="Naaj B Beauty" />
+    <span class="nav-logo-text">NAAJ B</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="topvente.html">Top Ventes</a></li>
+    <li><a href="quiz.html">Mon Produit</a></li>
+    <li><a href="apropos.html">À Propos</a></li>
+    <li><a href="https://wa.me/221785392222" target="_blank" class="nav-cta">Commander</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="dark-toggle" title="Mode sombre">🌙</button>
+    <button class="nav-cart-btn" id="nav-cart-btn" onclick="openCart()">🛒<span class="cart-count" id="cart-count">0</span></button>
+    <button id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu"><ul>
+  <li><a href="index.html">🏠 Accueil</a></li>
+  <li><a href="topvente.html">🔥 Top Ventes</a></li>
+  <li><a href="quiz.html">✨ Mon Produit</a></li>
+  <li><a href="apropos.html">💚 À Propos</a></li>
+  <li><a href="https://wa.me/221785392222" target="_blank">📱 Commander</a></li>
+</ul></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span>🌿</span> 100% Naturel & Certifié Bio</div>
+    <h1>Sublimez votre corps<br>avec la <em>nature</em></h1>
+    <p>Découvrez notre gamme de produits bio soigneusement sélectionnés : thés détox, régime ventre plat, brûleurs de graisses naturels. Votre transformation commence ici.</p>
+    <div class="trust-badges">
+      <span class="trust-badge"><span>🔒</span> Paiement sécurisé</span>
+      <span class="trust-badge"><span>🚚</span> Livraison 24-48h</span>
+      <span class="trust-badge"><span>✅</span> Satisfait ou remboursé</span>
+    </div>
+    <div class="hero-btns">
+      <a href="topvente.html" class="btn-primary">🛍 Voir les produits</a>
+      <a href="quiz.html" class="btn-secondary">✨ Trouver mon produit →</a>
+    </div>
+  </div>
+  <div class="hero-visual"><img src="MEDIAS/logo.jpeg" alt="Naaj B Beauty" /></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat reveal"><span class="stat-num">50+</span><span class="stat-label">Clientes satisfaites</span></div>
+  <div class="stat reveal reveal-delay-1"><span class="stat-num">100%</span><span class="stat-label">Ingrédients naturels</span></div>
+  <div class="stat reveal reveal-delay-2"><span class="stat-num">30+</span><span class="stat-label">Produits disponibles</span></div>
+  <div class="stat reveal reveal-delay-3"><span class="stat-num">24h-48h</span><span class="stat-label">Livraison rapide</span></div>
+</div>
+
+<!-- PRODUITS -->
+<section>
+  <div class="section-tag reveal">✨ Sélection du moment</div>
+  <h2 class="section-title reveal">Nos <strong>bestsellers</strong></h2>
+  <p class="section-subtitle reveal">Les produits les plus aimés par notre communauté, testés pour des résultats visibles.</p>
+
+  <div class="products-grid">
+
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-img">
+        <img src="MEDIAS/produits/the_detox.jpeg" alt="Thé Détox Plat Ventre"
+             onerror="this.style.display='none';" />
+        <span class="product-emoji">🍵</span>
+        <span class="product-badge">⭐ N°1 Vente</span>
+        <span class="stock-badge">🔴 Plus que 8</span>
+        <span class="viewers-badge">🔥 <span data-viewers="12">12</span> regardent</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Thé Détox 14 jours minceur</div>
+        <div class="product-rating">★★★★★ (248)</div>
+        <div class="product-desc">Perte de poids, brûleur de graisse <br>
+        augmente le métabolisme et diminue l'appétit</div>
+        <div class="stock-progress-wrap">
+          <div class="stock-progress-label"><span>Stock</span><span style="color:#c0392b;">🔴 8 restants</span></div>
+          <div class="stock-bar"><div class="stock-bar-fill stock-low" style="width:22%"></div></div>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">8 000 F</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a href="produit.html?id=the-detox" class="btn-secondary" style="padding:7px 13px;font-size:0.71rem;text-transform:none;letter-spacing:0;">Détails</a>
+            <button class="btn-cart" onclick="addToCart('the-detox')">🛒</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-img">
+        <img src="MEDIAS/produits/liposomal.jpeg" alt="Brûleur Naturel Slim"
+             onerror="this.style.display='none';" />
+        <span class="product-emoji">🌿</span>
+        <span class="product-badge">🔥 Nouveau</span>
+        <span class="stock-badge">🔴 Plus que 5</span>
+        <span class="viewers-badge">🔥 <span data-viewers="9">9</span> regardent</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Liposomale</div>
+        <div class="product-rating">★★★★★ (196)</div>
+        <div class="product-desc">La vitamine C liposomale, c'est un peu la version "VIP" ou "furtive" de la vitamine C classique (acide ascorbique). Si tu as déjà eu des soucis de digestion avec les compléments standards ou si tu cherches une efficacité maximale, c'est une option très intéressante.
+​Voici ce qu'il faut savoir sur cette technologie.</div>
+        <div class="stock-progress-wrap">
+          <div class="stock-progress-label"><span>Stock</span><span style="color:#c0392b;">🔴 5 restants</span></div>
+          <div class="stock-bar"><div class="stock-bar-fill stock-low" style="width:14%"></div></div>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">15 000 F</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a href="produit.html?id=bruler-slim" class="btn-secondary" style="padding:7px 13px;font-size:0.71rem;text-transform:none;letter-spacing:0;">Détails</a>
+            <button class="btn-cart" onclick="addToCart('bruler-slim')">🛒</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-img">
+        <img src="MEDIAS/produits/inositol multivitamin.jpeg" alt="Pack Régime 30 Jours"
+             onerror="this.style.display='none';" />
+        <span class="product-emoji">🫐</span>
+        <span class="product-badge">💖 Coup de cœur</span>
+        <span class="stock-badge">🔴 Plus que 3</span>
+        <span class="viewers-badge">🔥 <span data-viewers="17">17</span> regardent</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Inositol Multivitamin</div>
+        <div class="product-rating">★★★★★ (175)</div>
+        <div class="product-desc">Inositol (Myo-Inositol & D-Chiro-Inositol) : 
+            <br> C'est un type de sucre présent dans le corps. 
+            <br>La recherche suggère que l'inositol peut aider à améliorer la sensibilité à l'insuline, 
+            <br> un problème central dans de nombreux cas de SOPK. Il pourrait également aider à réguler l'ovulation 
+            <br> et à améliorer la qualité des ovocytes.</div>
+        <div class="stock-progress-wrap">
+          <div class="stock-progress-label"><span>Stock</span><span style="color:#c0392b;">🔴 3 restants</span></div>
+          <div class="stock-bar"><div class="stock-bar-fill stock-low" style="width:8%"></div></div>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">13 000 F</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a href="produit.html?id=pack-30j" class="btn-secondary" style="padding:7px 13px;font-size:0.71rem;text-transform:none;letter-spacing:0;">Détails</a>
+            <button class="btn-cart" onclick="addToCart('pack-30j')">🛒</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-4">
+      <div class="product-img">
+        <img src="MEDIAS/produits/shot vert.jpeg" alt="Gélules Ventre Plat Bio"
+             onerror="this.style.display='none';" />
+        <span class="product-emoji">🌸</span>
+        <span class="stock-badge">🟢 En stock</span>
+        <span class="viewers-badge">🔥 <span data-viewers="6">6</span> regardent</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">shot vert</div>
+        <div class="product-rating">★★★★☆ (142)</div>
+        <div class="product-desc">​Découvrez notre nouvelle formule Ventre Plat & Brûle-Graisse :
+✅ Extraits à froid chaque matin à Dakar.
+✅ Zéro conservateur, uniquement des actifs naturels puissants (Curcuma frais, Gingembre, Citron, Menthe).
+✅ Encore plus efficace pour dégonfler le ventre et booster l'énergie.</div>
+        <div class="stock-progress-wrap">
+          <div class="stock-progress-label"><span>boite de 10 bouteilles de 50ml</span><span style="color:#27ae60;">🟢 sur commande</span></div>
+          <div class="stock-bar"><div class="stock-bar-fill stock-ok" style="width:55%"></div></div>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">13 000 F</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a href="produit.html?id=gelules-ventre" class="btn-secondary" style="padding:7px 13px;font-size:0.71rem;text-transform:none;letter-spacing:0;">Détails</a>
+            <button class="btn-cart" onclick="addToCart('gelules-ventre')">🛒</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FBT -->
+  <div class="fbt-section reveal">
+    <div class="fbt-title">🛍 Fréquemment achetés ensemble</div>
+    <div class="fbt-items">
+      <div class="fbt-item"><span class="fbt-emoji">🍵</span><div><div class="fbt-info-name">Thé Détox</div><div class="fbt-info-price">12 500 F</div></div></div>
+      <span class="fbt-plus">+</span>
+      <div class="fbt-item"><span class="fbt-emoji">🌸</span><div><div class="fbt-info-name">Gélules Ventre Plat</div><div class="fbt-info-price">9 500 F</div></div></div>
+      <span class="fbt-plus">+</span>
+      <div class="fbt-item"><span class="fbt-emoji">☕</span><div><div class="fbt-info-name">Thé Vert Minceur</div><div class="fbt-info-price">8 000 F</div></div></div>
+    </div>
+    <div class="fbt-footer">
+      <div class="fbt-total">30 000 F <span>(au lieu de 34 000 F)</span></div>
+      <button class="btn-primary" onclick="addToCart('the-detox'); addToCart('gelules-ventre'); addToCart('the-vert');">🛒 Tout ajouter</button>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:40px;" class="reveal">
+    <a href="topvente.html" class="btn-primary">Voir tous les produits →</a>
+  </div>
+</section>
+
+<!-- POURQUOI NOUS -->
+<section style="background:var(--gradient-soft);border-radius:28px;margin:0 3%;">
+  <div class="section-tag reveal">🌺 Notre promesse</div>
+  <h2 class="section-title reveal">Pourquoi choisir <strong>Naaj B ?</strong></h2>
+  <p class="section-subtitle reveal">Des produits pensés avec amour pour la femme africaine moderne.</p>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal reveal-delay-1"><div class="benefit-icon">🌿</div><div class="benefit-title">100% Bio</div><div class="benefit-text">Ingrédients naturels, sans additifs chimiques nocifs.</div></div>
+    <div class="benefit-card reveal reveal-delay-2"><div class="benefit-icon">✅</div><div class="benefit-title">Résultats prouvés</div><div class="benefit-text">Des centaines de transformations visibles dès les premières semaines.</div></div>
+    <div class="benefit-card reveal reveal-delay-3"><div class="benefit-icon">💝</div><div class="benefit-title">Conçu pour vous</div><div class="benefit-text">Formules adaptées aux spécificités de la femme africaine.</div></div>
+    <div class="benefit-card reveal reveal-delay-4"><div class="benefit-icon">🚚</div><div class="benefit-title">Livraison rapide</div><div class="benefit-text">Partout au Sénégal en 24-48h. Paiement à la livraison.</div></div>
+  </div>
+</section>
+
+<!-- AVANT/APRÈS -->
+<section>
+  <div class="section-tag reveal">📸 Transformations réelles</div>
+  <h2 class="section-title reveal">Avant <strong>/ Après</strong></h2>
+  <p class="section-subtitle reveal">Des résultats réels obtenus par nos clientes.</p>
+  <div class="ba-grid reveal">
+
+    <div class="ba-card2">
+      <div class="ba-photos">
+        <div class="ba-photo-wrap">
+          <img src="MEDIAS/avantapres/aminata-avant.jpeg" alt="Avant" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="ba-placeholder">📷<span>Photo à ajouter</span></div>
+          <span class="ba-tag avant">Avant</span>
+        </div>
+        <div class="ba-photo-wrap">
+          <img src="MEDIAS/avantapres/aminata-apres.jpeg" alt="Après" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="ba-placeholder after">📷<span>Photo à ajouter</span></div>
+          <span class="ba-tag apres">Après</span>
+        </div>
+      </div>
+      <div class="ba2-info">
+        <div class="ba2-name">Aminata, Dakar</div>
+        <div class="ba2-result">-4 kg & ventre plat ✨</div>
+        <div class="ba2-duration">En 30 jours — Pack Régime</div>
+      </div>
+    </div>
+
+    <div class="ba-card2">
+      <div class="ba-photos">
+        <div class="ba-photo-wrap">
+          <img src="MEDIAS/avantapres/fatou-avant.jpeg" alt="Avant" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="ba-placeholder">📷<span>Photo à ajouter</span></div>
+          <span class="ba-tag avant">Avant</span>
+        </div>
+        <div class="ba-photo-wrap">
+          <img src="MEDIAS/avantapres/fatou-apres.jpeg" alt="Après" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="ba-placeholder after">📷<span>Photo à ajouter</span></div>
+          <span class="ba-tag apres">Après</span>
+        </div>
+      </div>
+      <div class="ba2-info">
+        <div class="ba2-name">Fatou, Thiès</div>
+        <div class="ba2-result">Ballonnements disparus ✨</div>
+        <div class="ba2-duration">En 2 semaines — Thé Détox</div>
+      </div>
+    </div>
+
+    <div class="ba-card2">
+      <div class="ba-photos">
+        <div class="ba-photo-wrap">
+          <img src="MEDIAS/avantapres/ndeye-avant.jpeg" alt="Avant" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="ba-placeholder">📷<span>Photo à ajouter</span></div>
+          <span class="ba-tag avant">Avant</span>
+        </div>
+        <div class="ba-photo-wrap">
+          <img src="MEDIAS/avantapres/ndeye-apres.jpeg" alt="Après" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="ba-placeholder after">📷<span>Photo à ajouter</span></div>
+          <span class="ba-tag apres">Après</span>
+        </div>
+      </div>
+      <div class="ba2-info">
+        <div class="ba2-name">Ndèye, Saint-Louis</div>
+        <div class="ba2-result">-6 kg & silhouette affinée ✨</div>
+        <div class="ba2-duration">En 45 jours — Brûleur Slim</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES SLIDER -->
+<section style="background:var(--gradient-soft);border-radius:28px;margin:0 3%;">
+  <div class="section-tag reveal">💬 Avis clients</div>
+  <h2 class="section-title reveal">Elles nous <strong>font confiance</strong></h2>
+  <div class="testi-slider-wrap reveal">
+    <div class="testi-slider" id="testi-slider">
+      <div class="testi-card"><div class="testi-text">J'ai perdu 9 kg en un mois avec le pack régime ! Mon ventre est visiblement plus plat et je me sens tellement mieux dans mon corps.</div><div class="testi-footer"><div class="testi-avatar">AM</div><div><div class="testi-name">Aminata M., Dakar</div><div class="testi-stars">★★★★★</div></div></div></div>
+      <div class="testi-card"><div class="testi-text">Le thé détox est incroyable. Fini les ballonnements ! En 2 semaines j'ai vu la différence. Naaj B c'est ma boutique préférée 💕</div><div class="testi-footer"><div class="testi-avatar">FD</div><div><div class="testi-name">Fatou D., Thiès</div><div class="testi-stars">★★★★★</div></div></div></div>
+      <div class="testi-card"><div class="testi-text">Super qualité, livraison rapide et la conseillère très disponible. Des produits naturels qui marchent vraiment !</div><div class="testi-footer"><div class="testi-avatar">NK</div><div><div class="testi-name">Ndèye K., Saint-Louis</div><div class="testi-stars">★★★★★</div></div></div></div>
+      <div class="testi-card"><div class="testi-text">Je recommande à toutes mes amies. En 3 semaines j'ai retrouvé ma taille ! Les gélules ventre plat sont magiques.</div><div class="testi-footer"><div class="testi-avatar">SO</div><div><div class="testi-name">Sokhna O., Dakar</div><div class="testi-stars">★★★★★</div></div></div></div>
+      <div class="testi-card"><div class="testi-text">Vraiment satisfaite ! Le brûleur slim m'a aidée à perdre 5 kg sans régime strict. Je me sens plus légère et pleine d'énergie.</div><div class="testi-footer"><div class="testi-avatar">MD</div><div><div class="testi-name">Mariama D., Ziguinchor</div><div class="testi-stars">★★★★★</div></div></div></div>
+    </div>
+  </div>
+  <div class="testi-controls">
+    <button class="testi-arrow" id="testi-prev">←</button>
+    <button class="testi-dot active" onclick="goToSlide(0)"></button>
+    <button class="testi-dot" onclick="goToSlide(1)"></button>
+    <button class="testi-dot" onclick="goToSlide(2)"></button>
+    <button class="testi-arrow" id="testi-next">→</button>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="section-tag reveal" style="color:rgba(255,255,255,0.45);">📩 Restez connectée</div>
+  <h2 class="section-title reveal">Rejoignez la communauté <strong>Naaj B</strong></h2>
+  <p class="reveal">Recevez nos conseils bien-être, offres exclusives et nouveautés en avant-première.</p>
+  <div class="newsletter-form reveal">
+    <input type="email" placeholder="Votre adresse e-mail..." />
+    <button class="btn-primary" style="background:white;color:var(--rose);-webkit-text-fill-color:var(--rose);box-shadow:none;">M'abonner 🌸</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div><a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:10px;"><img src="MEDIAS/logo.jpeg" alt="Naaj B" /><span class="nav-logo-text">NAAJ B</span></a><p class="footer-desc">Votre partenaire beauté & bien-être bio. Des produits naturels pour sublimer votre corps.</p></div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="topvente.html">Top Ventes</a></li><li><a href="quiz.html">Mon Produit</a></li><li><a href="apropos.html">À Propos</a></li></ul></div>
+    <div class="footer-col"><h4>Produits</h4><ul><li><a href="topvente.html">Thés Détox</a></li><li><a href="topvente.html">Régime & Minceur</a></li><li><a href="topvente.html">Ventre Plat</a></li><li><a href="topvente.html">Packs Spéciaux</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/221785392222" target="_blank">📱 WhatsApp</a></li><li><a href="#">📸 Instagram</a></li><li><a href="#">📘 Facebook</a></li><li><a href="mailto:contact@naajb.sn">✉️ Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Naaj B Beauty 🌹 Tous droits réservés</p>
+    <div class="socials"><a href="https://wa.me/221785392222" target="_blank" class="social-btn">📱</a><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">📘</a></div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header"><span class="cart-title">🛒 Mon Panier</span><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cart-items-list"><div class="cart-empty"><span class="cart-empty-icon">🛒</span><p>Votre panier est vide</p><small>Ajoutez des produits !</small></div></div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total-row"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cart-total-amount">0 F CFA</span></div>
+    <button class="btn-whatsapp" onclick="orderWhatsApp()"><span>📱</span> Commander via WhatsApp</button>
+    <p class="cart-note">✅ Paiement à la livraison · Livraison dans les 24h</p>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOTTANT -->
+<a href="https://wa.me/221785392222" target="_blank" id="wa-float" title="Commander sur WhatsApp">
+  📱
+  <span class="wa-pulse"></span>
+</a>
+
+<!-- BACK TO TOP -->
+<button id="back-top" title="Haut de page">↑</button>
+
+<script src="cart.js"></script>
+<script>
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── SLIDER TÉMOIGNAGES ── */
+let slideIdx = 0;
+const slider = document.getElementById('testi-slider');
+const dots   = document.querySelectorAll('.testi-dot');
+
+function getVisibleCount() {
+  if (window.innerWidth > 900) return 3;
+  if (window.innerWidth > 540) return 1;
+  return 1;
+}
+function getMaxSlide() {
+  return Math.max(0, slider.children.length - getVisibleCount());
+}
+function goToSlide(n) {
+  slideIdx = Math.max(0, Math.min(n, getMaxSlide()));
+  const cardW = slider.children[0].offsetWidth + 22;
+  slider.style.transform = `translateX(-${slideIdx * cardW}px)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === slideIdx % dots.length));
+}
+document.getElementById('testi-prev').addEventListener('click', () => goToSlide(slideIdx - 1));
+document.getElementById('testi-next').addEventListener('click', () => goToSlide(slideIdx + 1));
+let autoSlide = setInterval(() => goToSlide(slideIdx >= getMaxSlide() ? 0 : slideIdx + 1), 4500);
+slider.addEventListener('mouseenter', () => clearInterval(autoSlide));
+slider.addEventListener('mouseleave', () => {
+  autoSlide = setInterval(() => goToSlide(slideIdx >= getMaxSlide() ? 0 : slideIdx + 1), 4500);
+});
+
+/* ── SOCIAL PROOF ── */
+const proofData = [
+  { initials:'AM', name:'Aminata', city:'Dakar',      product:'le Thé Détox 🍵',        time:'il y a 2 h'  },
+  { initials:'FD', name:'Fatou',   city:'Thiès',       product:'le Pack Régime 🫐',        time:'il y a 5 min'  },
+  { initials:'NK', name:'Ndèye',   city:'Saint-Louis', product:'les Gélules Ventre 🌸',    time:'il y a 58 min'  },
+  { initials:'SO', name:'Sokhna',  city:'Dakar',       product:'le Brûleur Slim 🌿',       time:'il y a 11 h' },
+  { initials:'MB', name:'Mame',    city:'Kaolack',     product:'le Pack Détox Weekend 🎁', time:'il y a 14 h' },
+];
+let proofIdx = 0;
+
+function showProof() {
+  const d = proofData[proofIdx % proofData.length];
+  document.getElementById('sp-avatar').textContent  = d.initials;
+  document.getElementById('sp-name').textContent    = d.name;
+  document.getElementById('sp-city').textContent    = d.city;
+  document.getElementById('sp-product').textContent = d.product;
+  document.getElementById('sp-time').textContent    = d.time;
+  const sp = document.getElementById('social-proof');
+  sp.classList.add('show');
+  setTimeout(() => sp.classList.remove('show'), 4200);
+  proofIdx++;
+}
+setTimeout(() => { showProof(); setInterval(showProof, 9000); }, 5000);
+</script>
+</body>
+</html>

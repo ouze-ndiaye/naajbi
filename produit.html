@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produit — Naaj B Beauty</title>
+  <meta name="description" content="Découvrez nos produits bio naturels pour régime, ventre plat et détox." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .reveal { opacity:0; transform:translateY(38px); transition:opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-delay-1 { transition-delay:0.1s; }
+    .reveal-delay-2 { transition-delay:0.2s; }
+    .reveal-delay-3 { transition-delay:0.3s; }
+
+    /* WhatsApp flottant */
+    #wa-float {
+      position:fixed; bottom:28px; right:76px; z-index:150;
+      background:#25D366; color:white;
+      width:52px; height:52px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; box-shadow:0 6px 22px rgba(37,211,102,0.45);
+      transition:transform 0.3s, box-shadow 0.3s; text-decoration:none;
+    }
+    #wa-float:hover { transform:scale(1.12) translateY(-3px); }
+    .wa-pulse { position:absolute; top:-2px; right:-2px; width:14px; height:14px; border-radius:50%; background:#ff4e4e; border:2px solid var(--cream); animation:wa-blink 1.8s ease-in-out infinite; }
+    @keyframes wa-blink { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.3);opacity:0.65} }
+
+    /* ── LAYOUT PRINCIPAL ── */
+    .product-page { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; padding:50px 5% 80px; }
+
+    /* ── IMAGE PRODUIT ── */
+    .product-page-img {
+      position: sticky; top: 100px;
+    }
+    .product-img-main {
+      aspect-ratio: 3 / 4;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--gradient-soft);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .product-img-main img {
+      width:100%; height:100%;
+      object-fit:cover; object-position:center top;
+      display:block;
+    }
+    .product-img-emoji {
+      font-size: 9rem; opacity: 0.2; position: absolute;
+    }
+    .product-img-badges {
+      position:absolute; top:16px; left:16px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+
+    /* ── INFOS ── */
+    .product-page-info { padding-top: 10px; }
+    .product-breadcrumb {
+      display:flex; align-items:center; gap:8px;
+      font-size:0.75rem; color:#9a7a72; margin-bottom:20px;
+    }
+    .product-breadcrumb a { color:#9a7a72; text-decoration:none; transition:color 0.2s; }
+    .product-breadcrumb a:hover { color:var(--rose); }
+    .product-breadcrumb span { color:rgba(44,24,16,0.25); }
+
+    .product-page-name {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight:300; line-height:1.15;
+      color:var(--dark); margin-bottom:12px;
+    }
+    .product-page-rating { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+    .stars-lg { color:var(--gold); font-size:1.1rem; letter-spacing:2px; }
+    .review-count { font-size:0.82rem; color:#9a7a72; }
+    .verified { font-size:0.72rem; color:#27ae60; font-weight:600; }
+
+    .product-page-price {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.6rem; font-weight:600;
+      background:var(--gradient);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      margin-bottom:6px;
+    }
+    .product-page-oldprice {
+      font-size:1rem; color:#b09090;
+      text-decoration:line-through; margin-bottom:18px; display:block;
+    }
+
+    .product-page-desc {
+      font-size:0.92rem; color:#7a5a52; line-height:1.85;
+      margin-bottom:24px;
+      padding-bottom:24px;
+      border-bottom:1px solid rgba(255,78,170,0.1);
+    }
+
+    /* Meta boxes */
+    .product-page-meta { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+    .meta-box {
+      background:var(--gradient-soft); border-radius:14px;
+      padding:14px; text-align:center;
+      border:1px solid rgba(255,78,170,0.1);
+    }
+    .meta-box-val { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:var(--dark); }
+    .meta-box-label { font-size:0.67rem; color:#9a7a72; letter-spacing:0.08em; margin-top:2px; display:block; }
+
+    /* Stock */
+    .stock-progress-wrap { margin-bottom:22px; }
+    .stock-progress-label { display:flex; justify-content:space-between; font-size:0.72rem; color:#9a7a72; margin-bottom:5px; }
+    .stock-bar { height:6px; background:rgba(44,24,16,0.08); border-radius:3px; overflow:hidden; }
+    .stock-bar-fill { height:100%; border-radius:3px; transition:width 1.4s ease; }
+    .stock-low { background:linear-gradient(90deg,#e74c3c,#c0392b); }
+    .stock-ok  { background:linear-gradient(90deg,#27ae60,#1e8449); }
+
+    /* Viewers */
+    .product-viewers {
+      display:inline-flex; align-items:center; gap:7px;
+      background:var(--gradient-soft); border:1px solid rgba(255,78,170,0.15);
+      border-radius:50px; padding:6px 14px;
+      font-size:0.76rem; color:var(--rose); font-weight:500;
+      margin-bottom:22px;
+    }
+
+    /* Boutons */
+    .product-page-actions { display:flex; flex-direction:column; gap:10px; margin-bottom:26px; }
+    .btn-add-full {
+      width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+      background:var(--gradient); color:white; border:none;
+      padding:16px 24px; border-radius:50px;
+      font-family:'Jost',sans-serif; font-size:0.88rem; font-weight:600;
+      letter-spacing:0.08em; cursor:pointer;
+      transition:transform 0.25s, box-shadow 0.25s;
+      box-shadow:0 8px 26px rgba(255,78,170,0.32);
+    }
+    .btn-add-full:hover { transform:translateY(-3px); box-shadow:0 14px 36px rgba(255,78,170,0.42); }
+    .btn-wa-full {
+      width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+      background:#25D366; color:white; border:none;
+      padding:15px 24px; border-radius:50px;
+      font-family:'Jost',sans-serif; font-size:0.88rem; font-weight:600;
+      cursor:pointer; text-decoration:none;
+      transition:transform 0.25s, box-shadow 0.25s;
+      box-shadow:0 8px 24px rgba(37,211,102,0.3);
+    }
+    .btn-wa-full:hover { transform:translateY(-3px); }
+
+    /* Trust mini */
+    .trust-mini { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:28px; }
+    .trust-mini-item { display:flex; align-items:center; gap:6px; font-size:0.75rem; color:#9a7a72; }
+    .trust-mini-item span { font-size:0.9rem; }
+
+    /* Onglets */
+    .product-tabs { border-top:1px solid rgba(255,78,170,0.1); padding-top:26px; }
+    .tabs-nav { display:flex; gap:0; margin-bottom:24px; border-bottom:1px solid rgba(255,78,170,0.1); }
+    .tab-btn {
+      background:none; border:none; cursor:pointer;
+      font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:500;
+      color:#9a7a72; padding:10px 20px; letter-spacing:0.08em;
+      position:relative; transition:color 0.25s;
+    }
+    .tab-btn::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:2px; background:var(--gradient); transform:scaleX(0); transition:transform 0.3s; }
+    .tab-btn.active { color:var(--rose); }
+    .tab-btn.active::after { transform:scaleX(1); }
+    .tab-panel { display:none; animation:fadeIn 0.3s ease; }
+    .tab-panel.active { display:block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    .ingredients-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .ingredients-list li { display:flex; align-items:center; gap:10px; font-size:0.86rem; color:#7a5a52; }
+    .ingredients-list li::before { content:'🌿'; font-size:0.82rem; }
+
+    .usage-steps { display:flex; flex-direction:column; gap:14px; }
+    .usage-step { display:flex; gap:14px; align-items:flex-start; }
+    .step-num { width:30px; height:30px; border-radius:50%; background:var(--gradient); color:white; display:flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:700; flex-shrink:0; margin-top:2px; }
+    .step-text { font-size:0.86rem; color:#7a5a52; line-height:1.7; }
+    .step-text strong { color:var(--dark); display:block; margin-bottom:2px; font-size:0.88rem; }
+
+    .avis-list { display:flex; flex-direction:column; gap:16px; }
+    .avis-item { background:var(--gradient-soft); border-radius:16px; padding:18px 20px; }
+    .avis-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+    .avis-name { font-weight:600; font-size:0.86rem; color:var(--dark); }
+    .avis-stars { color:var(--gold); font-size:0.82rem; }
+    .avis-text { font-size:0.83rem; color:#7a5a52; line-height:1.65; }
+    .avis-date { font-size:0.7rem; color:#b09090; margin-top:6px; display:block; }
+
+    /* Produits similaires */
+    .similar-section { padding:60px 5% 80px; background:var(--gradient-soft); }
+
+    @media (max-width:900px) {
+      .product-page { grid-template-columns:1fr; gap:36px; padding:30px 5% 60px; }
+      .product-page-img { position:static; }
+    }
+    @media (max-width:640px) {
+      .product-page-meta { grid-template-columns:repeat(3,1fr); }
+      .trust-mini { gap:10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="page-loader"><div class="loader-logo">NAAJ B 🌹</div><div class="loader-bar"></div></div>
+
+<!-- POPUP PROMO -->
+<div id="popup-overlay"></div>
+<div id="promo-popup">
+  <div class="popup-header"><button id="popup-close">✕</button><span class="popup-emoji">🌸</span><div class="popup-title">Bienvenue chez Naaj B !</div><div class="popup-subtitle">Profitez de -10% sur votre 1ère commande</div></div>
+  <div class="popup-body"><p>Utilisez ce code exclusif lors de votre commande WhatsApp.</p><div class="promo-code-box"><span class="promo-code-text">NAAJ10</span><button class="btn-copy" onclick="copyPromoCode()">Copier 📋</button></div><button class="btn-primary" style="width:100%;justify-content:center;" onclick="copyPromoCode()">J'en profite ! 🎉</button></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo"><img src="MEDIAS/logo.jpeg" alt="Naaj B Beauty" /><span class="nav-logo-text">NAAJ B</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="topvente.html">Top Ventes</a></li>
+    <li><a href="quiz.html">Mon Produit</a></li>
+    <li><a href="apropos.html">À Propos</a></li>
+    <li><a href="https://wa.me/221785392222" target="_blank" class="nav-cta">Commander</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="dark-toggle">🌙</button>
+    <button class="nav-cart-btn" id="nav-cart-btn" onclick="openCart()">🛒<span class="cart-count" id="cart-count">0</span></button>
+    <button id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu"><ul>
+  <li><a href="index.html">🏠 Accueil</a></li>
+  <li><a href="topvente.html">🔥 Top Ventes</a></li>
+  <li><a href="quiz.html">✨ Mon Produit</a></li>
+  <li><a href="apropos.html">💚 À Propos</a></li>
+  <li><a href="https://wa.me/221785392222" target="_blank">📱 Commander</a></li>
+</ul></div>
+
+<!-- CONTENU DYNAMIQUE -->
+<div class="product-page">
+
+  <!-- IMAGE -->
+  <div class="product-page-img reveal">
+    <div class="product-img-main">
+      <img id="prod-img" src="" alt="" onerror="this.style.display='none';" />
+      <span class="product-img-emoji" id="prod-emoji">🍵</span>
+      <div class="product-img-badges">
+        <span class="product-badge" id="prod-badge" style="position:relative;top:auto;left:auto;display:inline-block;">⭐ N°1 Vente</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFOS -->
+  <div class="product-page-info reveal reveal-delay-1">
+
+    <!-- Breadcrumb -->
+    <div class="product-breadcrumb">
+      <a href="index.html">Accueil</a>
+      <span>›</span>
+      <a href="topvente.html">Produits</a>
+      <span>›</span>
+      <span id="prod-name-bread">Produit</span>
+    </div>
+
+    <!-- Nom & Rating -->
+    <h1 class="product-page-name" id="prod-name">Chargement...</h1>
+    <div class="product-page-rating">
+      <span class="stars-lg" id="prod-stars">★★★★★</span>
+      <span class="review-count" id="prod-reviews">(248 avis)</span>
+      <span class="verified">✓ Avis vérifiés</span>
+    </div>
+
+    <!-- Prix -->
+    <div class="product-page-price" id="prod-price">12 500 F</div>
+    <span class="product-page-oldprice" id="prod-oldprice"></span>
+
+    <!-- Description -->
+    <p class="product-page-desc" id="prod-desc">Description du produit...</p>
+
+    <!-- Meta -->
+    <div class="product-page-meta" id="prod-meta"></div>
+
+    <!-- Stock -->
+    <div class="stock-progress-wrap">
+      <div class="stock-progress-label">
+        <span>Stock disponible</span>
+        <span id="prod-stock-label" style="font-weight:600;">🔴 8 restants</span>
+      </div>
+      <div class="stock-bar"><div class="stock-bar-fill stock-low" id="prod-stock-bar" style="width:22%"></div></div>
+    </div>
+
+    <!-- Viewers -->
+    <div class="product-viewers">
+      🔥 <span data-viewers="12">12</span> personnes regardent ce produit
+    </div>
+
+    <!-- Trust -->
+    <div class="trust-mini">
+      <div class="trust-mini-item"><span>🔒</span> Paiement sécurisé</div>
+      <div class="trust-mini-item"><span>🚚</span> Livraison 24-48h</div>
+      <div class="trust-mini-item"><span>✅</span> Satisfait ou remboursé</div>
+      <div class="trust-mini-item"><span>🌿</span> 100% naturel</div>
+    </div>
+
+    <!-- Actions -->
+    <div class="product-page-actions">
+      <button class="btn-add-full" id="btn-add-cart">🛒 Ajouter au panier</button>
+      <a href="#" class="btn-wa-full" id="btn-wa" target="_blank">📱 Commander directement sur WhatsApp</a>
+    </div>
+
+    <!-- Onglets -->
+    <div class="product-tabs">
+      <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('ingredients', this)">Ingrédients</button>
+        <button class="tab-btn" onclick="switchTab('utilisation', this)">Utilisation</button>
+        <button class="tab-btn" onclick="switchTab('avis', this)">Avis (248)</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-ingredients">
+        <ul class="ingredients-list" id="prod-ingredients"></ul>
+      </div>
+
+      <div class="tab-panel" id="tab-utilisation">
+        <div class="usage-steps" id="prod-usage"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-avis">
+        <div class="avis-list" id="prod-avis"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRODUITS SIMILAIRES -->
+<section class="similar-section">
+  <div class="section-tag reveal">✨ Vous aimerez aussi</div>
+  <h2 class="section-title reveal">Produits <strong>similaires</strong></h2>
+  <div class="products-grid" id="similar-grid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div><a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:10px;"><img src="MEDIAS/logo.jpeg" alt="Naaj B" /><span class="nav-logo-text">NAAJ B</span></a><p class="footer-desc">Votre partenaire beauté & bien-être bio. Des produits naturels pour sublimer votre corps.</p></div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="topvente.html">Top Ventes</a></li><li><a href="quiz.html">Mon Produit</a></li><li><a href="apropos.html">À Propos</a></li></ul></div>
+    <div class="footer-col"><h4>Produits</h4><ul><li><a href="topvente.html">Thés Détox</a></li><li><a href="topvente.html">Régime & Minceur</a></li><li><a href="topvente.html">Ventre Plat</a></li><li><a href="topvente.html">Packs Spéciaux</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/221785392222" target="_blank">📱 WhatsApp</a></li><li><a href="#">📸 Instagram</a></li><li><a href="#">📘 Facebook</a></li><li><a href="mailto:contact@naajb.sn">✉️ Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Naaj B Beauty 🌹 Tous droits réservés</p><div class="socials"><a href="https://wa.me/221785392222" target="_blank" class="social-btn">📱</a><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">📘</a></div></div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header"><span class="cart-title">🛒 Mon Panier</span><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cart-items-list"><div class="cart-empty"><span class="cart-empty-icon">🛒</span><p>Votre panier est vide</p><small>Ajoutez des produits !</small></div></div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total-row"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cart-total-amount">0 F CFA</span></div>
+    <button class="btn-whatsapp" onclick="orderWhatsApp()"><span>📱</span> Commander via WhatsApp</button>
+    <p class="cart-note">✅ Paiement à la livraison · Livraison 24-48h</p>
+  </div>
+</div>
+
+<a href="https://wa.me/221785392222" target="_blank" id="wa-float" title="Commander sur WhatsApp">📱<span class="wa-pulse"></span></a>
+<button id="back-top" title="Haut de page">↑</button>
+
+<script src="cart.js"></script>
+<script>
+/* ── DONNÉES PRODUITS ── */
+const PRODUCT_DATA = {
+  'the-detox': {
+    name: 'Thé Détox Plat Ventre',
+    emoji: '🍵',
+    badge: '⭐ N°1 Vente',
+    price: '12 500 F',
+    oldprice: '',
+    stars: '★★★★★',
+    reviews: '248 avis',
+    desc: 'Notre mélange signature de plantes 100% bio : fenouil, gingembre, citron vert & menthe poivrée. Formulé pour réduire les ballonnements, purifier l\'organisme et affiner le ventre dès les 7 premiers jours.',
+    meta: [
+      { val:'30', label:'Sachets' },
+      { val:'7j', label:'Résultats' },
+      { val:'0%', label:'Chimique' },
+    ],
+    stock: { label:'🔴 8 restants', pct:'22%', cls:'stock-low' },
+    cartId: 'the-detox',
+    wa: 'Je%20veux%20commander%20le%20Th%C3%A9%20D%C3%A9tox%20Plat%20Ventre%20%F0%9F%8D%B5',
+    ingredients: ['Fenouil bio', 'Gingembre bio', 'Citron vert bio', 'Menthe poivrée bio', 'Citronnelle bio', 'Hibiscus bio'],
+    usage: [
+      { title:'Le matin à jeun', text:'Faites infuser 1 sachet dans 250ml d\'eau chaude pendant 5 minutes.' },
+      { title:'Patientez & dégustez', text:'Laissez refroidir légèrement et buvez lentement en 10-15 minutes.' },
+      { title:'Répétez 30 jours', text:'Pour des résultats optimaux, suivez la cure complète de 30 jours sans interruption.' },
+    ],
+    avis: [
+      { name:'Aminata M.', stars:'★★★★★', text:'Incroyable ! En 2 semaines mon ventre est déjà plus plat. Je recommande !', date:'Il y a 3 jours' },
+      { name:'Fatou D.', stars:'★★★★★', text:'Fini les ballonnements ! Ce thé est devenu mon rituel du matin.', date:'Il y a 1 semaine' },
+      { name:'Rokhaya S.', stars:'★★★★☆', text:'Très bon produit, goût agréable. Les résultats sont visibles après 10 jours.', date:'Il y a 2 semaines' },
+    ],
+    similar: ['bruler-slim', 'gelules-ventre', 'the-vert'],
+  },
+  'bruler-slim': {
+    name: 'Brûleur Naturel Slim',
+    emoji: '🌿',
+    badge: '🔥 Nouveau',
+    price: '15 000 F',
+    oldprice: '',
+    stars: '★★★★★',
+    reviews: '196 avis',
+    desc: 'Complément alimentaire puissant à base de gingembre, extrait de thé vert, guarana & spiruline. Accélère le métabolisme, réduit les fringales et favorise la combustion des graisses naturellement.',
+    meta: [
+      { val:'60', label:'Gélules' },
+      { val:'30j', label:'Cure' },
+      { val:'100%', label:'Végétal' },
+    ],
+    stock: { label:'🔴 5 restants', pct:'14%', cls:'stock-low' },
+    cartId: 'bruler-slim',
+    wa: 'Je%20veux%20commander%20le%20Br%C3%BBleur%20Naturel%20Slim%20%F0%9F%8C%BF',
+    ingredients: ['Extrait de gingembre bio', 'Thé vert bio', 'Guarana bio', 'Spiruline bio', 'Poivre noir bio', 'Vitamine C naturelle'],
+    usage: [
+      { title:'Le matin', text:'Prenez 1 gélule avec un grand verre d\'eau avant le petit-déjeuner.' },
+      { title:'Le midi', text:'Prenez 1 gélule avec un grand verre d\'eau avant le déjeuner.' },
+      { title:'Durée de la cure', text:'Suivez la cure complète de 30 jours. Évitez de prendre après 17h pour ne pas perturber le sommeil.' },
+    ],
+    avis: [
+      { name:'Ndèye K.', stars:'★★★★★', text:'J\'ai perdu 4 kg en un mois ! Combiné avec une alimentation équilibrée, c\'est vraiment efficace.', date:'Il y a 5 jours' },
+      { name:'Mariama B.', stars:'★★★★★', text:'Mes fringales ont disparu dès la première semaine. Je me sens plus légère.', date:'Il y a 2 semaines' },
+      { name:'Sokhna D.', stars:'★★★★☆', text:'Bon produit, je commence à voir les résultats après 3 semaines.', date:'Il y a 3 semaines' },
+    ],
+    similar: ['the-detox', 'pack-30j', 'gelules-ventre'],
+  },
+  'pack-30j': {
+    name: 'Pack Régime 30 Jours',
+    emoji: '🫐',
+    badge: '💖 Coup de cœur',
+    price: '35 000 F',
+    oldprice: '44 000 F',
+    stars: '★★★★★',
+    reviews: '175 avis',
+    desc: 'Le pack transformation complet : thé détox AM + gélules brûleur PM + guide nutritionnel offert. Un programme structuré sur 30 jours pour une transformation visible et durable de votre corps.',
+    meta: [
+      { val:'3', label:'Produits' },
+      { val:'30j', label:'Programme' },
+      { val:'-20%', label:'Économie' },
+    ],
+    stock: { label:'🔴 3 restants', pct:'8%', cls:'stock-low' },
+    cartId: 'pack-30j',
+    wa: 'Je%20veux%20commander%20le%20Pack%20R%C3%A9gime%2030%20Jours%20%F0%9F%AB%90',
+    ingredients: ['Thé Détox Plat Ventre (30 sachets)', 'Brûleur Naturel Slim (60 gélules)', 'Guide nutritionnel PDF offert', 'Programme d\'exercices offert'],
+    usage: [
+      { title:'Le matin à jeun', text:'1 tasse de Thé Détox Plat Ventre infusé 5 minutes.' },
+      { title:'Avant le déjeuner', text:'1 gélule Brûleur Slim avec un grand verre d\'eau.' },
+      { title:'Avant le dîner', text:'1 gélule Brûleur Slim avec un grand verre d\'eau.' },
+    ],
+    avis: [
+      { name:'Aminata S.', stars:'★★★★★', text:'Le meilleur investissement que j\'ai fait ! -6 kg en 30 jours et mon ventre est totalement plat.', date:'Il y a 1 semaine' },
+      { name:'Fatou N.', stars:'★★★★★', text:'Le guide nutritionnel est vraiment bien fait. J\'ai tout suivi et les résultats sont incroyables.', date:'Il y a 2 semaines' },
+      { name:'Aissatou B.', stars:'★★★★★', text:'J\'ai commandé pour moi et ma sœur. On est ravies toutes les deux !', date:'Il y a 3 semaines' },
+    ],
+    similar: ['the-detox', 'bruler-slim', 'pack-weekend'],
+  },
+  'gelules-ventre': {
+    name: 'Gélules Ventre Plat Bio',
+    emoji: '🌸',
+    badge: '🌿 Bio & Vegan',
+    price: '9 500 F',
+    oldprice: '',
+    stars: '★★★★☆',
+    reviews: '142 avis',
+    desc: 'Formule exclusive aux extraits de fenouil, menthe poivrée & charbon végétal. Élimine les gaz, réduit les ballonnements et affine la silhouette durablement. 100% vegan et certifié bio.',
+    meta: [
+      { val:'60', label:'Gélules' },
+      { val:'2/j', label:'Dosage' },
+      { val:'Vegan', label:'Certifié' },
+    ],
+    stock: { label:'🟢 12 restants', pct:'55%', cls:'stock-ok' },
+    cartId: 'gelules-ventre',
+    wa: 'Je%20veux%20commander%20les%20G%C3%A9lules%20Ventre%20Plat%20Bio%20%F0%9F%8C%B8',
+    ingredients: ['Extrait de fenouil bio', 'Menthe poivrée bio', 'Charbon végétal activé', 'Cumin noir bio', 'Gingembre bio', 'Gélule végétale (HPMC)'],
+    usage: [
+      { title:'Avant le déjeuner', text:'Prenez 1 gélule avec un grand verre d\'eau 30 minutes avant le repas.' },
+      { title:'Avant le dîner', text:'Prenez 1 gélule avec un grand verre d\'eau 30 minutes avant le repas.' },
+      { title:'Cure recommandée', text:'Suivez la cure de 30 jours minimum pour des résultats durables.' },
+    ],
+    avis: [
+      { name:'Rokhaya M.', stars:'★★★★★', text:'Mes ballonnements ont disparu en 5 jours ! C\'est vraiment efficace.', date:'Il y a 4 jours' },
+      { name:'Khady F.', stars:'★★★★☆', text:'Bon produit, je me sens moins gonflée. À combiner avec une alimentation légère.', date:'Il y a 1 semaine' },
+      { name:'Coumba S.', stars:'★★★★★', text:'Je prends ces gélules depuis 3 semaines et mon ventre est vraiment plus plat !', date:'Il y a 2 semaines' },
+    ],
+    similar: ['the-detox', 'bruler-slim', 'the-vert'],
+  },
+  'the-vert': {
+    name: 'Thé Vert Minceur Energie',
+    emoji: '☕',
+    badge: '⚡ Énergie',
+    price: '8 000 F',
+    oldprice: '',
+    stars: '★★★★★',
+    reviews: '118 avis',
+    desc: 'Thé vert premium infusé à la cannelle et au citron. Booste l\'énergie naturellement, active le métabolisme et aide à contrôler l\'appétit tout au long de la journée. Sans excitants artificiels.',
+    meta: [
+      { val:'25', label:'Sachets' },
+      { val:'Bio', label:'Certifié' },
+      { val:'0', label:'Sucre' },
+    ],
+    stock: { label:'🟢 7 restants', pct:'38%', cls:'stock-ok' },
+    cartId: 'the-vert',
+    wa: 'Je%20veux%20commander%20le%20Th%C3%A9%20Vert%20Minceur%20%E2%98%95',
+    ingredients: ['Thé vert bio (Camellia sinensis)', 'Cannelle de Ceylan bio', 'Citron bio', 'Cardamome bio', 'Gingembre bio'],
+    usage: [
+      { title:'Le matin', text:'1 sachet infusé 3 minutes dans 250ml d\'eau à 80°C. Ne pas faire bouillir.' },
+      { title:'L\'après-midi', text:'Peut être consommé chaud ou froid avec des glaçons comme ice tea naturel.' },
+      { title:'Conseil', text:'Éviter après 16h pour ne pas perturber le sommeil. Maximum 2 tasses par jour.' },
+    ],
+    avis: [
+      { name:'Dieynaba N.', stars:'★★★★★', text:'Je remplace mon café du matin par ce thé et je me sens tellement mieux ! Plus d\'énergie toute la journée.', date:'Il y a 6 jours' },
+      { name:'Mame B.', stars:'★★★★★', text:'Délicieux et efficace. J\'ai moins de fringales depuis que je le bois.', date:'Il y a 2 semaines' },
+      { name:'Awa D.', stars:'★★★★☆', text:'Très bon goût. Je sens que mon métabolisme est plus actif.', date:'Il y a 3 semaines' },
+    ],
+    similar: ['the-detox', 'gelules-ventre', 'pack-weekend'],
+  },
+  'pack-weekend': {
+    name: 'Pack Détox Weekend',
+    emoji: '🎁',
+    badge: '⚡ Express',
+    price: '18 000 F',
+    oldprice: '',
+    stars: '★★★★★',
+    reviews: '89 avis',
+    desc: 'Le pack idéal pour une cure détox express en 3 jours. Inclut thé détox, jus de gingembre concentré & patches minceur ventre. Parfait pour se remettre d\'un repas copieux ou démarrer une cure.',
+    meta: [
+      { val:'3j', label:'Cure' },
+      { val:'3', label:'Produits' },
+      { val:'Rapide', label:'Résultats' },
+    ],
+    stock: { label:'🔴 4 restants', pct:'11%', cls:'stock-low' },
+    cartId: 'pack-weekend',
+    wa: 'Je%20veux%20commander%20le%20Pack%20D%C3%A9tox%20Weekend%20%F0%9F%8E%81',
+    ingredients: ['Thé Détox Plat Ventre (9 sachets)', 'Jus de gingembre concentré bio (100ml)', 'Patches minceur ventre (6 patches)'],
+    usage: [
+      { title:'Vendredi soir', text:'Appliquez 1 patch minceur sur le ventre et buvez 1 tasse de thé détox.' },
+      { title:'Samedi & Dimanche', text:'Matin : thé détox. Midi : 1 cuillère de jus de gingembre dans eau chaude. Soir : patch + thé.' },
+      { title:'Résultat', text:'Ventre dégonflé, sensation de légèreté et corps purifié en seulement 3 jours.' },
+    ],
+    avis: [
+      { name:'Seynabou D.', stars:'★★★★★', text:'Parfait pour se remettre du weekend ! Je l\'utilise une fois par mois et c\'est top.', date:'Il y a 1 semaine' },
+      { name:'Binta F.', stars:'★★★★★', text:'Les patches sont vraiment efficaces. Mon ventre a dégonflé en 2 jours !', date:'Il y a 2 semaines' },
+      { name:'Adja M.', stars:'★★★★☆', text:'Bon pack pour commencer. Je vais passer au pack 30 jours pour aller plus loin.', date:'Il y a 3 semaines' },
+    ],
+    similar: ['the-detox', 'pack-30j', 'bruler-slim'],
+  },
+};
+
+/* ── CHARGER LE PRODUIT ── */
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id') || 'the-detox';
+const p = PRODUCT_DATA[id] || PRODUCT_DATA['the-detox'];
+
+// Titre page
+document.title = p.name + ' — Naaj B Beauty';
+
+// Image
+document.getElementById('prod-img').src = `MEDIAS/produits/${id}.jpeg`;
+document.getElementById('prod-img').alt = p.name;
+document.getElementById('prod-emoji').textContent = p.emoji;
+document.getElementById('prod-badge').textContent = p.badge;
+
+// Infos
+document.getElementById('prod-name-bread').textContent = p.name;
+document.getElementById('prod-name').textContent = p.name;
+document.getElementById('prod-stars').textContent = p.stars;
+document.getElementById('prod-reviews').textContent = `(${p.reviews})`;
+document.getElementById('prod-price').textContent = p.price;
+document.getElementById('prod-desc').textContent = p.desc;
+
+// Ancien prix
+const oldprice = document.getElementById('prod-oldprice');
+if (p.oldprice) { oldprice.textContent = p.oldprice; oldprice.style.display = 'block'; }
+else { oldprice.style.display = 'none'; }
+
+// Meta boxes
+document.getElementById('prod-meta').innerHTML = p.meta.map(m =>
+  `<div class="meta-box"><div class="meta-box-val">${m.val}</div><span class="meta-box-label">${m.label}</span></div>`
+).join('');
+
+// Stock
+document.getElementById('prod-stock-label').textContent = p.stock.label;
+document.getElementById('prod-stock-label').style.color = p.stock.cls === 'stock-low' ? '#c0392b' : '#27ae60';
+const bar = document.getElementById('prod-stock-bar');
+bar.style.width = p.stock.pct;
+bar.className = 'stock-bar-fill ' + p.stock.cls;
+
+// Boutons
+document.getElementById('btn-add-cart').onclick = () => { addToCart(p.cartId); openCart(); };
+document.getElementById('btn-wa').href = `https://wa.me/221785392222?text=${p.wa}`;
+
+// Ingrédients
+document.getElementById('prod-ingredients').innerHTML = p.ingredients.map(i =>
+  `<li>${i}</li>`
+).join('');
+
+// Utilisation
+document.getElementById('prod-usage').innerHTML = p.usage.map((u, i) =>
+  `<div class="usage-step">
+    <div class="step-num">${i+1}</div>
+    <div class="step-text"><strong>${u.title}</strong>${u.text}</div>
+  </div>`
+).join('');
+
+// Avis
+document.getElementById('prod-avis').innerHTML = p.avis.map(a =>
+  `<div class="avis-item">
+    <div class="avis-header">
+      <span class="avis-name">${a.name}</span>
+      <span class="avis-stars">${a.stars}</span>
+    </div>
+    <div class="avis-text">${a.text}</div>
+    <span class="avis-date">${a.date}</span>
+  </div>`
+).join('');
+
+// Produits similaires
+document.getElementById('similar-grid').innerHTML = p.similar.map(sid => {
+  const s = PRODUCT_DATA[sid];
+  if (!s) return '';
+  return `<div class="product-card">
+    <div class="product-img" style="aspect-ratio:3/4;max-height:220px;overflow:hidden;background:var(--gradient-soft);display:flex;align-items:center;justify-content:center;position:relative;">
+      <img src="MEDIAS/produits/${sid}.jpeg" alt="${s.name}" style="width:100%;height:100%;object-fit:cover;object-position:center top;" onerror="this.style.display='none';" />
+      <span style="font-size:3.5rem;opacity:0.18;position:absolute;">${s.emoji}</span>
+    </div>
+    <div class="product-info">
+      <div class="product-name">${s.name}</div>
+      <div class="product-rating">${s.stars}</div>
+      <div class="product-footer">
+        <span class="product-price">${s.price}</span>
+        <div style="display:flex;gap:7px;align-items:center;">
+          <a href="produit.html?id=${sid}" class="btn-secondary" style="padding:7px 12px;font-size:0.71rem;text-transform:none;letter-spacing:0;">Voir</a>
+          <button class="btn-cart" onclick="addToCart('${sid}')">🛒</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}).join('');
+
+/* ── ONGLETS ── */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── SCROLL REVEAL ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

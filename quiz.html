@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Produit Idéal — Naaj B Beauty</title>
+  <meta name="description" content="Répondez à quelques questions et trouvez le produit Naaj B Beauty fait pour vous." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .reveal { opacity:0; transform:translateY(38px); transition:opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    #wa-float {
+      position:fixed; bottom:28px; right:76px; z-index:150;
+      background:#25D366; color:white;
+      width:52px; height:52px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; box-shadow:0 6px 22px rgba(37,211,102,0.45);
+      transition:transform 0.3s, box-shadow 0.3s; text-decoration:none;
+    }
+    #wa-float:hover { transform:scale(1.12) translateY(-3px); box-shadow:0 12px 32px rgba(37,211,102,0.55); }
+    .wa-pulse { position:absolute; top:-2px; right:-2px; width:14px; height:14px; border-radius:50%; background:#ff4e4e; border:2px solid var(--cream); animation:wa-blink 1.8s ease-in-out infinite; }
+    @keyframes wa-blink { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.3);opacity:0.65} }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="page-loader"><div class="loader-logo">NAAJ B 🌹</div><div class="loader-bar"></div></div>
+
+<!-- POPUP PROMO -->
+<div id="popup-overlay"></div>
+<div id="promo-popup">
+  <div class="popup-header"><button id="popup-close">✕</button><span class="popup-emoji">🌸</span><div class="popup-title">Bienvenue chez Naaj B !</div><div class="popup-subtitle">Profitez de -10% sur votre 1ère commande</div></div>
+  <div class="popup-body"><p>Utilisez ce code exclusif lors de votre commande WhatsApp.</p><div class="promo-code-box"><span class="promo-code-text">NAAJ10</span><button class="btn-copy" onclick="copyPromoCode()">Copier 📋</button></div><button class="btn-primary" style="width:100%;justify-content:center;" onclick="copyPromoCode()">J'en profite ! 🎉</button></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo"><img src="MEDIAS/logo.jpeg" alt="Naaj B Beauty" /><span class="nav-logo-text">NAAJ B</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="topvente.html">Top Ventes</a></li>
+    <li><a href="quiz.html" class="active">Mon Produit</a></li>
+    <li><a href="apropos.html">À Propos</a></li>
+    <li><a href="https://wa.me/221785392222" target="_blank" class="nav-cta">Commander</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="dark-toggle">🌙</button>
+    <button class="nav-cart-btn" id="nav-cart-btn" onclick="openCart()">🛒<span class="cart-count" id="cart-count">0</span></button>
+    <button id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu"><ul>
+  <li><a href="index.html">🏠 Accueil</a></li>
+  <li><a href="topvente.html">🔥 Top Ventes</a></li>
+  <li><a href="quiz.html">✨ Mon Produit</a></li>
+  <li><a href="apropos.html">💚 À Propos</a></li>
+  <li><a href="https://wa.me/221785392222" target="_blank">📱 Commander</a></li>
+</ul></div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="section-tag">✨ Personnalisé pour vous</div>
+  <h1 class="section-title">Quel produit est <strong>fait pour moi ?</strong></h1>
+  <p style="color:#8a6a62;font-size:0.93rem;margin-top:7px;">Répondez à 4 questions et on vous recommande votre produit idéal.</p>
+</div>
+
+<section>
+  <div class="quiz-wrap reveal">
+
+    <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div></div>
+
+    <!-- STEP 1 -->
+    <div class="quiz-step active" id="step-1">
+      <div class="quiz-q-text">Quel est votre principal objectif ?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="nextStep(1,'detox')"><span class="quiz-option-emoji">🍵</span> Faire une détox & purifier mon corps</button>
+        <button class="quiz-option" onclick="nextStep(1,'ventre')"><span class="quiz-option-emoji">✨</span> Avoir le ventre plat & réduire les ballonnements</button>
+        <button class="quiz-option" onclick="nextStep(1,'minceur')"><span class="quiz-option-emoji">🌿</span> Perdre du poids & affiner ma silhouette</button>
+        <button class="quiz-option" onclick="nextStep(1,'global')"><span class="quiz-option-emoji">💪</span> Transformation globale du corps</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="quiz-step" id="step-2">
+      <div class="quiz-q-text">En combien de temps voulez-vous voir des résultats ?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="nextStep(2,'rapide')"><span class="quiz-option-emoji">⚡</span> Très rapidement (1 à 2 semaines)</button>
+        <button class="quiz-option" onclick="nextStep(2,'moyen')"><span class="quiz-option-emoji">📅</span> Dans un mois</button>
+        <button class="quiz-option" onclick="nextStep(2,'long')"><span class="quiz-option-emoji">🌱</span> Je prends mon temps (1 à 3 mois)</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="quiz-step" id="step-3">
+      <div class="quiz-q-text">Quel est votre mode de consommation préféré ?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="nextStep(3,'the')"><span class="quiz-option-emoji">🍵</span> Infusions & thés chauds</button>
+        <button class="quiz-option" onclick="nextStep(3,'gelules')"><span class="quiz-option-emoji">💊</span> Gélules & compléments alimentaires</button>
+        <button class="quiz-option" onclick="nextStep(3,'mixte')"><span class="quiz-option-emoji">✨</span> Les deux, je veux le maximum d'effet</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="quiz-step" id="step-4">
+      <div class="quiz-q-text">Quel est votre budget approximatif ?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="showResult()"><span class="quiz-option-emoji">💸</span> Moins de 10 000 F</button>
+        <button class="quiz-option" onclick="showResult()"><span class="quiz-option-emoji">💰</span> Entre 10 000 et 20 000 F</button>
+        <button class="quiz-option" onclick="showResult()"><span class="quiz-option-emoji">💎</span> Plus de 20 000 F (je veux le meilleur)</button>
+      </div>
+    </div>
+
+    <!-- RÉSULTAT -->
+    <div class="quiz-step" id="step-result">
+      <div class="quiz-result">
+        <span class="quiz-result-emoji" id="result-emoji">🌸</span>
+        <div class="quiz-result-title" id="result-title">Votre produit idéal</div>
+        <div class="quiz-result-desc" id="result-desc"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+          <button class="btn-primary" id="result-cart-btn">🛒 Ajouter au panier</button>
+          <a href="#" class="btn-primary" id="result-wa-btn" target="_blank" style="background:#25D366;box-shadow:0 8px 24px rgba(37,211,102,0.35);">📱 Commander</a>
+        </div>
+        <p style="margin-top:18px;font-size:0.82rem;color:#9a7a72;">Pas convaincu(e) ? <a href="topvente.html" style="color:var(--rose);">Voir tous nos produits →</a></p>
+        <button onclick="restartQuiz()" style="background:none;border:none;cursor:pointer;font-size:0.79rem;color:#b09090;margin-top:10px;display:block;width:100%;">↩ Recommencer le quiz</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div><a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:10px;"><img src="MEDIAS/logo.jpeg" alt="Naaj B" /><span class="nav-logo-text">NAAJ B</span></a><p class="footer-desc">Votre partenaire beauté & bien-être bio.</p></div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="topvente.html">Top Ventes</a></li><li><a href="apropos.html">À Propos</a></li></ul></div>
+    <div class="footer-col"><h4>Produits</h4><ul><li><a href="topvente.html">Thés Détox</a></li><li><a href="topvente.html">Régime</a></li><li><a href="topvente.html">Ventre Plat</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/221785392222" target="_blank">📱 WhatsApp</a></li><li><a href="#">📸 Instagram</a></li><li><a href="#">📘 Facebook</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Naaj B Beauty 🌹 Tous droits réservés</p><div class="socials"><a href="https://wa.me/221785392222" target="_blank" class="social-btn">📱</a><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">📘</a></div></div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header"><span class="cart-title">🛒 Mon Panier</span><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cart-items-list"><div class="cart-empty"><span class="cart-empty-icon">🛒</span><p>Votre panier est vide</p><small>Ajoutez des produits !</small></div></div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total-row"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cart-total-amount">0 F CFA</span></div>
+    <button class="btn-whatsapp" onclick="orderWhatsApp()"><span>📱</span> Commander via WhatsApp</button>
+    <p class="cart-note">✅ Paiement à la livraison · Livraison 24-48h</p>
+  </div>
+</div>
+
+<a href="https://wa.me/221785392222" target="_blank" id="wa-float" title="Commander sur WhatsApp">📱<span class="wa-pulse"></span></a>
+<button id="back-top" title="Haut de page">↑</button>
+
+<script src="cart.js"></script>
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+let answers = [];
+const RESULTS = {
+  'detox':   { emoji:'🍵', title:'Thé Détox Plat Ventre',   desc:'Notre thé détox signature va purifier votre organisme, réduire les toxines et vous donner une sensation de légèreté dès les premiers jours.', cart:'the-detox',       wa:'Je%20veux%20commander%20le%20Th%C3%A9%20D%C3%A9tox%20%F0%9F%8D%B5' },
+  'ventre':  { emoji:'🌸', title:'Gélules Ventre Plat Bio',  desc:'Notre formule exclusive au fenouil et charbon végétal va éliminer les ballonnements et affiner votre ventre rapidement.',                  cart:'gelules-ventre',   wa:'Je%20veux%20commander%20les%20G%C3%A9lules%20Ventre%20Plat%20%F0%9F%8C%B8' },
+  'minceur': { emoji:'🌿', title:'Brûleur Naturel Slim',     desc:'Notre brûleur naturel à base de gingembre et spiruline va accélérer votre métabolisme et vous aider à perdre du poids durablement.',         cart:'bruler-slim',      wa:'Je%20veux%20commander%20le%20Br%C3%BBleur%20Naturel%20Slim%20%F0%9F%8C%BF' },
+  'global':  { emoji:'🫐', title:'Pack Régime 30 Jours',     desc:'Ce programme complet associe thé détox + gélules brûleur pour une transformation totale de votre corps en 30 jours.',                        cart:'pack-30j',         wa:'Je%20veux%20commander%20le%20Pack%20R%C3%A9gime%2030%20Jours%20%F0%9F%AB%90' },
+};
+
+function nextStep(current, answer) {
+  answers.push(answer);
+  document.getElementById(`step-${current}`).classList.remove('active');
+  document.getElementById(`step-${current + 1}`).classList.add('active');
+  document.getElementById('quiz-bar').style.width = ((current / 4) * 100) + '%';
+  window.scrollTo({ top: 0, behavior:'smooth' });
+}
+
+function showResult() {
+  document.getElementById('step-4').classList.remove('active');
+  document.getElementById('step-result').classList.add('active');
+  document.getElementById('quiz-bar').style.width = '100%';
+  const r = RESULTS[answers[0]] || RESULTS['global'];
+  document.getElementById('result-emoji').textContent = r.emoji;
+  document.getElementById('result-title').textContent = r.title;
+  document.getElementById('result-desc').textContent  = r.desc;
+  document.getElementById('result-cart-btn').onclick  = () => { addToCart(r.cart); openCart(); };
+  document.getElementById('result-wa-btn').href       = `https://wa.me/221785392222?text=${r.wa}`;
+  window.scrollTo({ top: 0, behavior:'smooth' });
+}
+
+function restartQuiz() {
+  answers = [];
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-1').classList.add('active');
+  document.getElementById('quiz-bar').style.width = '0%';
+}
+</script>
+</body>
+</html>
